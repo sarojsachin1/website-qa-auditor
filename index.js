@@ -7,15 +7,18 @@ async function main() {
     console.log("====================================================");
     console.log("            WEBSITE QA AUDITOR REPORT");
     console.log("====================================================");
-    // console.log("Target URL : https://wellnessmasale.com\n");
+    const targetUrl = process.argv[2] || "https://korebi.coffee/";
+    console.log("Target URL : " + targetUrl + "\n");
 
+    const isHeadless = process.env.HEADLESS === "true" || process.env.CI === "true";
     const browser = await chromium.launch({
-        headless: false
+        headless: isHeadless
     });
 
     console.log("✓ Browser Started");
 
-    const context = await browser.newContext();
+    try {
+        const context = await browser.newContext();
 
     const page = await context.newPage();
     let consoleErrors = [];
@@ -60,9 +63,9 @@ async function main() {
 
     });
 
-    console.log("[2/7] Opening Website...");
+    console.log("[2/7] Opening Website: " + targetUrl);
 
-    await page.goto("https://korebi.coffee/", {
+    await page.goto(targetUrl, {
         waitUntil: "load",
         timeout: 60000
     });
@@ -148,7 +151,9 @@ async function main() {
     console.log("✓ Audit Completed Successfully");
     console.log("=====================================");
 
-    await browser.close();
+    } finally {
+        await browser.close().catch(() => {});
+    }
 }
 
 main();

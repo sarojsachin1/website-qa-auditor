@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Website QA Auditor</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <h1>Website QA Auditor</h1>
+            <p>Automated website quality and performance analysis</p>
+        </div>
+
+
+        <!-- Audit Input -->
+        <div class="audit-box">
+
+            <input type="text" id="url" placeholder="Enter website URL (e.g. https://example.com)">
+
+            <button id="scanBtn">
+                Start Audit
+            </button>
+
+        </div>
+
+
+        <!-- Loading -->
+        <div id="loading" class="loading hidden">
+
+            <div class="spinner"></div>
+
+            <p>
+                Scanning website... Please wait.
+            </p>
+
+        </div>
+
+
+        <!-- Results -->
+        <div id="result">
+
+
+            <!-- ========================= -->
+            <!-- Summary Cards -->
+            <!-- ========================= -->
+
+            <div class="summary-grid">
+
+                <div class="card">
+                    <span>Total Requests</span>
+                    <strong id="totalRequests">-</strong>
+                </div>
+
+                <div class="card">
+                    <span>Page Size</span>
+                    <strong id="pageSize">-</strong>
+                </div>
+
+                <div class="card">
+                    <span>DOM Elements</span>
+                    <strong id="domCount">-</strong>
+                </div>
+
+                <div class="card">
+                    <span>Broken Assets</span>
+                    <strong id="brokenAssets">-</strong>
+                </div>
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- Website Information -->
+            <!-- ========================= -->
+
+            <div class="section">
+
+                <h2>Website Information</h2>
+
+                <p>
+                    <strong>URL:</strong>
+                    <span id="websiteUrl">-</span>
+                </p>
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- Response Codes -->
+            <!-- ========================= -->
+
+            <div class="section">
+
+                <h2>Response Codes</h2>
+
+                <div id="responseCodes" class="code-list">
+                    No data
+                </div>
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- Empty Href -->
+            <!-- ========================= -->
+
+            <div class="section">
+
+                <h2>Empty / Invalid Links</h2>
+
+                <div id="emptyHref">
+                    No issues found
+                </div>
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- Empty Images -->
+            <!-- ========================= -->
+
+            <div class="section">
+
+                <h2>Empty Image Sources</h2>
+
+                <div id="emptySrc">
+                    No issues found
+                </div>
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- Broken Assets -->
+            <!-- ========================= -->
+
+            <div class="section">
+
+                <h2>Broken Assets</h2>
+
+                <div id="brokenAssetList">
+                    No broken assets found
+                </div>
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- Console Errors -->
+            <!-- ========================= -->
+
+            <div class="section">
+
+                <h2>Console Errors</h2>
+
+                <div id="consoleErrors">
+                    No console errors found
+                </div>
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- CSS Analysis -->
+            <!-- ========================= -->
+
+            <div class="section">
+
+                <h2>CSS Analysis</h2>
+
+                <div class="analysis-summary js-summary">
+                
+                    <div>
+                        <strong>Total JS:</strong>
+                        <span id="totalJS">-</span>
+                    </div>
+                
+                    <div>
+                        <strong>Minified:</strong>
+                        <span id="minifiedJS">-</span>
+                    </div>
+                
+                    <div>
+                        <strong>Not Minified:</strong>
+                        <span id="nonMinifiedJS">-</span>
+                    </div>
+                
+                    <div>
+                        <strong>Body Scripts:</strong>
+                        <span id="bodyJS">-</span>
+                    </div>
+                
+                    <div>
+                        <strong>Not At Bottom:</strong>
+                        <span id="notBottomJS">-</span>
+                    </div>
+                
+                </div>
+
+                <div id="cssResults">
+                    No CSS data
+                </div>
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- JavaScript Analysis -->
+            <!-- ========================= -->
+
+            <div class="section">
+
+                <h2>JavaScript Analysis</h2>
+
+                <div class="analysis-summary">
+
+                    <strong>
+                        Total JavaScript Files:
+                    </strong>
+
+                    <span id="totalJS">
+                        -
+                    </span>
+
+                </div>
+
+                <div id="jsResults">
+                    No JavaScript data
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

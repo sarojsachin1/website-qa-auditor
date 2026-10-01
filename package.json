@@ -1,16 +1,32 @@
 {
   "name": "website-auditor",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "dependencies": {
-    "playwright": "^1.62.1",
-    "playwright-core": "^1.62.1"
-  },
+  "description": "Automated website QA & performance auditor built with Playwright and Express.",
+  "main": "server.js",
   "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "audit:cli": "node index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC"
+  "keywords": [
+    "website-auditor",
+    "qa",
+    "playwright",
+    "web-performance",
+    "broken-links",
+    "audit",
+    "seo"
+  ],
+  "author": "Sachin",
+  "license": "ISC",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.19.0",
+    "express": "^5.2.1",
+    "playwright": "^1.62.1",
+    "playwright-core": "^1.62.1"
+  }
 }

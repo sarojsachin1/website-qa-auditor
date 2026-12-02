@@ -212,6 +212,10 @@ body {
 /* CSS / JS Analysis */
 /* ================================= */
 
+.analysis-summary {
+    margin-bottom: 16px;
+}
+
 .js-summary {
     display: flex;
     flex-wrap: wrap;

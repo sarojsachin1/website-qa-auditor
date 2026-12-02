@@ -21,6 +21,9 @@ const consoleErrors = document.getElementById("consoleErrors");
 const totalCSS = document.getElementById("totalCSS");
 const cssResults = document.getElementById("cssResults");
 
+const totalJS = document.getElementById("totalJS");
+const jsResults = document.getElementById("jsResults");
+
 const minifiedJS = document.getElementById("minifiedJS");
 const nonMinifiedJS = document.getElementById("nonMinifiedJS");
 const bodyJS = document.getElementById("bodyJS");
@@ -74,9 +77,17 @@ button.addEventListener("click", async () => {
 
     consoleErrors.innerHTML = "Scanning...";
 
-    totalCSS.innerText = "-";
+    if (totalCSS) totalCSS.innerText = "-";
 
-    totalJS.innerText = "-";
+    if (totalJS) totalJS.innerText = "-";
+
+    if (minifiedJS) minifiedJS.innerText = "-";
+
+    if (nonMinifiedJS) nonMinifiedJS.innerText = "-";
+
+    if (bodyJS) bodyJS.innerText = "-";
+
+    if (notBottomJS) notBottomJS.innerText = "-";
 
     cssResults.innerHTML = "Scanning CSS files...";
 
@@ -474,7 +485,7 @@ function renderCSSAnalysis(cssData) {
 
     if (!cssData) {
 
-        totalCSS.innerText = "-";
+        if (totalCSS) totalCSS.innerText = "-";
 
         cssResults.innerHTML =
             `<div class="issue-item">
@@ -485,8 +496,9 @@ function renderCSSAnalysis(cssData) {
     }
 
 
-    totalCSS.innerText =
-        cssData.totalCSS ?? 0;
+    if (totalCSS) {
+        totalCSS.innerText = cssData.totalCSS ?? 0;
+    }
 
 
     const files =
@@ -598,6 +610,14 @@ function renderJSAnalysis(jsData) {
 
         totalJS.innerText = "-";
 
+        if (minifiedJS) minifiedJS.innerText = "-";
+
+        if (nonMinifiedJS) nonMinifiedJS.innerText = "-";
+
+        if (bodyJS) bodyJS.innerText = "-";
+
+        if (notBottomJS) notBottomJS.innerText = "-";
+
         jsResults.innerHTML =
             `<div class="issue-item">
                 JavaScript analysis data not available.
@@ -607,9 +627,12 @@ function renderJSAnalysis(jsData) {
     }
 
 
-    totalJS.innerText =
-        jsData.totalJS ?? 0;
+    if (totalJS) {
+        totalJS.innerText = jsData.totalJS ?? 0;
+    }
 
+    const files =
+        jsData.jsFiles || [];
 
     const validFiles = files.filter(file => !file.error);
 
@@ -632,13 +655,13 @@ function renderJSAnalysis(jsData) {
     ).length;
 
 
-    minifiedJS.innerText = minifiedCount;
+    if (minifiedJS) minifiedJS.innerText = minifiedCount;
 
-    nonMinifiedJS.innerText = nonMinifiedCount;
+    if (nonMinifiedJS) nonMinifiedJS.innerText = nonMinifiedCount;
 
-    bodyJS.innerText = bodyCount;
+    if (bodyJS) bodyJS.innerText = bodyCount;
 
-    notBottomJS.innerText = notBottomCount;
+    if (notBottomJS) notBottomJS.innerText = notBottomCount;
 
 
     if (files.length === 0) {
